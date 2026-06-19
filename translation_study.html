@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مذاكرة الترجمة — إسباني ↔ عربي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e1117;
+    --surface: #161b26;
+    --card: #1e2536;
+    --border: #2a3349;
+    --accent: #e8a838;
+    --accent2: #3b82f6;
+    --accent3: #10b981;
+    --red: #ef4444;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --es-color: #f59e0b;
+    --ar-color: #60a5fa;
+    --font-ar: 'Cairo', sans-serif;
+    --font-en: 'Lora', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ar);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0e1117 0%, #1a2240 50%, #0e1117 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 32px 20px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(232,168,56,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-flag { font-size: 2.2rem; margin-bottom: 6px; }
+  header h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-shadow: 0 0 30px rgba(232,168,56,0.3);
+  }
+  header p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 6px;
+  }
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .badge span { color: var(--accent); font-weight: 700; }
+
+  /* NAV TABS */
+  .tab-nav {
+    display: flex;
+    overflow-x: auto;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    gap: 4px;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: var(--font-ar);
+    font-size: 0.88rem;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* MAIN CONTENT */
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* SECTION TITLE */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title .icon {
+    width: 40px; height: 40px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .section-title h2 { font-size: 1.25rem; font-weight: 700; }
+  .section-title p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+  /* ===== TEXT CARDS ===== */
+  .text-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .text-card-header {
+    background: var(--surface);
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .text-card-header h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .lang-tag {
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .lang-es { background: rgba(245,158,11,0.15); color: var(--es-color); border: 1px solid rgba(245,158,11,0.3); }
+  .lang-ar { background: rgba(96,165,250,0.15); color: var(--ar-color); border: 1px solid rgba(96,165,250,0.3); }
+  .text-body {
+    padding: 18px;
+    line-height: 1.85;
+    font-size: 0.95rem;
+  }
+  .text-body.es-text {
+    font-family: var(--font-en);
+    direction: ltr;
+    text-align: left;
+    font-size: 0.93rem;
+    color: #d4daf0;
+  }
+  .text-body.ar-text {
+    direction: rtl;
+    text-align: right;
+    color: #d4daf0;
+  }
+  .divider-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: rgba(59,130,246,0.06);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--ar-color);
+    font-weight: 600;
+  }
+  .divider-label::before, .divider-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ===== VOCAB TABLE ===== */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  @media(max-width: 520px) { .vocab-grid { grid-template-columns: 1fr; } }
+  .vocab-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: default;
+  }
+  .vocab-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .vocab-es {
+    font-family: var(--font-en);
+    font-size: 0.9rem;
+    color: var(--es-color);
+    flex: 1;
+    font-style: italic;
+  }
+  .vocab-arrow { color: var(--muted); font-size: 0.8rem; flex-shrink: 0; }
+  .vocab-ar {
+    font-size: 0.95rem;
+    color: var(--ar-color);
+    flex: 1;
+    text-align: right;
+  }
+
+  /* ===== FLASHCARDS ===== */
+  .flashcard-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .fc-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-ar);
+    padding: 8px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+  }
+  .fc-btn:hover { background: var(--border); }
+  .fc-btn.primary {
+    background: var(--accent);
+    color: #0e1117;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .fc-counter {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-right: auto;
+  }
+  .flashcard-wrap {
+    perspective: 1000px;
+    margin-bottom: 20px;
+  }
+  .flashcard {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .fc-front {
+    background: linear-gradient(135deg, #1e2d4d, #1e2536);
+    border: 1px solid var(--accent2);
+  }
+  .fc-back {
+    background: linear-gradient(135deg, #1e3a2d, #1e2536);
+    border: 1px solid var(--accent3);
+    transform: rotateY(180deg);
+  }
+  .fc-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.6;
+  }
+  .fc-word {
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .fc-front .fc-word { font-family: var(--font-en); color: var(--ar-color); font-style: italic; }
+  .fc-back .fc-word { color: var(--accent3); }
+  .fc-hint { font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+  .fc-nav {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  .fc-nav button {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-ar);
+    padding: 10px 28px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .fc-nav button:hover { background: var(--border); }
+  .fc-nav button:disabled { opacity: 0.3; cursor: not-allowed; }
+  .fc-mode-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .fc-mode-btn {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: var(--font-ar);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .fc-mode-btn.active {
+    background: rgba(232,168,56,0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .quiz-question {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: var(--accent);
+    text-align: center;
+  }
+  .quiz-word {
+    font-size: 1.8rem;
+    text-align: center;
+    padding: 18px;
+    background: var(--surface);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-family: var(--font-en);
+    color: var(--ar-color);
+    font-style: italic;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media(max-width: 480px) { .quiz-options { grid-template-columns: 1fr; } }
+  .quiz-opt {
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-ar);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(232,168,56,0.08);
+  }
+  .quiz-opt.correct { background: rgba(16,185,129,0.2); border-color: var(--accent3); color: var(--accent3); }
+  .quiz-opt.wrong { background: rgba(239,68,68,0.2); border-color: var(--red); color: var(--red); }
+  .quiz-opt:disabled { cursor: not-allowed; }
+  .quiz-feedback {
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 14px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(16,185,129,0.15); color: var(--accent3); }
+  .quiz-feedback.no { background: rgba(239,68,68,0.15); color: var(--red); }
+  .score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+  }
+  .score-val { color: var(--accent); font-weight: 700; font-size: 1.1rem; }
+
+  /* ===== PROVERBS ===== */
+  .proverb-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .prov-num {
+    width: 34px; height: 34px;
+    background: rgba(232,168,56,0.15);
+    border: 1px solid rgba(232,168,56,0.3);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .prov-content { flex: 1; }
+  .prov-es {
+    font-family: var(--font-en);
+    font-style: italic;
+    color: var(--es-color);
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    direction: ltr;
+    text-align: left;
+  }
+  .prov-ar {
+    color: var(--ar-color);
+    font-size: 1rem;
+    direction: rtl;
+    text-align: right;
+    font-weight: 600;
+  }
+
+  /* ===== SIGLAS ===== */
+  .sigla-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .sigla-abbr {
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 10px;
+    padding: 6px 12px;
+    color: var(--accent2);
+    font-weight: 900;
+    font-size: 1rem;
+    min-width: 70px;
+    text-align: center;
+    font-family: var(--font-en);
+    flex-shrink: 0;
+  }
+  .sigla-content { flex: 1; }
+  .sigla-es {
+    font-family: var(--font-en);
+    font-size: 0.85rem;
+    color: var(--muted);
+    direction: ltr;
+    text-align: left;
+    margin-bottom: 3px;
+  }
+  .sigla-ar {
+    color: var(--ar-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  /* ===== TRANSLATION EXERCISE ===== */
+  .trans-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .trans-header {
+    background: var(--surface);
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .trans-title { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
+  .trans-body { padding: 16px 18px; }
+  .trans-original {
+    font-family: var(--font-en);
+    direction: ltr;
+    text-align: left;
+    line-height: 1.8;
+    color: #c8d0e8;
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+  }
+  .show-trans-btn {
+    width: 100%;
+    background: rgba(232,168,56,0.1);
+    border: 1px dashed rgba(232,168,56,0.4);
+    border-radius: 10px;
+    padding: 10px;
+    color: var(--accent);
+    font-family: var(--font-ar);
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .show-trans-btn:hover { background: rgba(232,168,56,0.18); }
+  .trans-answer {
+    display: none;
+    background: rgba(16,185,129,0.07);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 12px;
+    line-height: 1.85;
+    color: var(--accent3);
+    direction: rtl;
+    text-align: right;
+    font-size: 0.93rem;
+  }
+  .trans-answer.show { display: block; }
+
+  /* PROGRESS */
+  .progress-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .progress-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent3);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-flag">🇪🇸 ↔ 🇸🇦</div>
+  <h1>مذاكرة الترجمة</h1>
+  <p>إسباني ↔ عربي — مادة الامتحان</p>
+  <div class="badge-row">
+    <div class="badge"><span>9</span> نصوص</div>
+    <div class="badge"><span>40+</span> مفردة</div>
+    <div class="badge"><span>10</span> أمثال</div>
+    <div class="badge"><span>6</span> مختصرات</div>
+    <div class="badge"><span>بطاقات</span> تفاعلية</div>
+    <div class="badge"><span>اختبار</span> فوري</div>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('texts')">📄 النصوص</button>
+  <button class="tab-btn" onclick="switchTab('vocab')">📚 المفردات</button>
+  <button class="tab-btn" onclick="switchTab('flashcards')">🃏 بطاقات</button>
+  <button class="tab-btn" onclick="switchTab('quiz')">✅ اختبار</button>
+  <button class="tab-btn" onclick="switchTab('proverbs')">💬 أمثال</button>
+  <button class="tab-btn" onclick="switchTab('siglas')">🔤 مختصرات</button>
+  <button class="tab-btn" onclick="switchTab('exercises')">✍️ تدريب</button>
+</nav>
+
+<main>
+
+<!-- ==================== TEXTS TAB ==================== -->
+<div id="tab-texts" class="tab-content active">
+  <div class="section-title">
+    <div class="icon">📄</div>
+    <div>
+      <h2>النصوص المترجمة</h2>
+      <p>كل نص بالإسباني مع ترجمته العربية</p>
+    </div>
+  </div>
+
+  <!-- TEXT 1: Coffee Study -->
+  <div class="text-card">
+    <div class="text-card-header">
+      <h3>دراسة القهوة وصحة القلب</h3>
+      <span class="lang-tag lang-ar">عربي → إسباني</span>
+    </div>
+    <div class="text-body ar-text">
+      دراسة جديدة تُظهر أن القهوة تساعد على تقليل خطر الإصابة بأمراض القلب. نشرت مجلة طبية أوروبية دراسة جديدة عن تأثير القهوة على الصحة. وأظهرت النتائج أن شرب كمية معتدلة من القهوة يوميًا — أي ما بين فنجانين إلى ثلاثة فناجين — يمكن أن يساعد على تقليل خطر الإصابة بأمراض القلب. أوضح الباحثون أن القهوة تحتوي على مواد طبيعية تساعد على تنشيط الدورة الدموية وتحسين عمل القلب. كما أنها تساهم في زيادة التركيز والانتباه، وتقليل مستوى التوتر والتعب. بالإضافة إلى ذلك، أشارت الدراسة إلى أن القهوة قد تحمي من بعض الأمراض المزمنة مثل السكري. لكن في المقابل، حذّرت الدراسة من أن الإفراط في شرب القهوة قد يسبّب القلق والعصبية ومشاكل في النوم. لذلك، ينصح الخبراء بعدم تجاوز أربعة فناجين يوميًا، وتجنّب شرب القهوة في وقت متأخر من الليل.
+    </div>
+    <div class="divider-label">الترجمة الإسبانية</div>
+    <div class="text-body es-text">
+      Un nuevo estudio muestra que el café ayuda a reducir el riesgo de enfermedades cardíacas. Una revista médica europea publicó un nuevo estudio sobre el efecto del café en la salud. Los resultados mostraron que beber una cantidad moderada de café al día — entre dos y tres tazas — puede ayudar a reducir el riesgo de padecer enfermedades cardíacas. Los investigadores explicaron que el café contiene sustancias naturales que ayudan a estimular la circulación sanguínea y a mejorar la función cardíaca. Además, contribuye a aumentar la concentración y la atención, y a reducir los niveles de estrés y cansancio. Asimismo, el estudio señaló que el café podría proteger contra algunas enfermedades crónicas, como la diabetes. Sin embargo, el estudio advirtió que el consumo excesivo de café puede causar ansiedad, nerviosismo y problemas de sueño. Por eso, los expertos recomiendan no exceder las cuatro tazas al día y evitar beber café a altas horas de la noche.
+    </div>
+  </div>
+
+  <!-- TEXT 2: Hospital Gaza -->
+  <div class="text-card">
+    <div class="text-card-header">
+      <h3>قصف مستشفى الرنتيسي في غزة</h3>
+      <span class="lang-tag lang-es">إسباني → عربي</span>
+    </div>
+    <div class="text-body es-text">
+      El Ministerio de Sanidad gazatí denunció este miércoles el bombardeo del Ejército israelí la pasada noche contra el Hospital Al Rantisi de la ciudad de Gaza, el único hospital especializado en pediatría que funciona en la capital. "Las plantas superiores del hospital fueron atacadas en tres ocasiones, con pocos minutos de diferencia entre cada ataque", aseguró Sanidad en un comunicado. El centro hospitalario, no obstante, sigue funcionando a pesar de los daños recibidos. El director del centro explicó que había entonces 80 pacientes, de los cuales 7 eran bebés ingresados en el área de neonatos y otros 5 niños en cuidados intensivos. La mitad de los pacientes se han ido del hospital tras el ataque. Una comisión de la ONU y varias organizaciones internacionales han calificado la ofensiva militar israelí contra la Franja de Gaza como un genocidio.
+    </div>
+    <div class="divider-label">الترجمة العربية</div>
+    <div class="text-body ar-text">
+      أعلنت وزارة الصحة الغزّية يوم الأربعاء عن قيام الجيش الإسرائيلي بقصف مستشفى الرنتيسي في مدينة غزة ليلة أمس، وهو المستشفى الوحيد المتخصص في طب الأطفال العامل في العاصمة. وأكدت الوزارة في بيانٍ لها أن "الطوابق العليا للمستشفى تعرّضت للهجوم ثلاث مرات، بفارق دقائق قليلة بين كل هجوم". وأوضح مدير المستشفى أن المستشفى كان يضم آنذاك 80 مريضًا، من بينهم 7 رضّع في وحدة الأطفال حديثي الولادة، و5 أطفال في العناية المركزة، مشيرًا إلى أن نصف المرضى غادروا المستشفى في أعقاب الهجوم. وقد وصفت لجنة أممية ومنظمات دولية عديدة العملية العسكرية الإسرائيلية ضد قطاع غزة بأنها إبادة جماعية.
+    </div>
+  </div>
+
+  <!-- TEXT 3: Social Media -->
+  <div class="text-card">
+    <div class="text-card-header">
+      <h3>الاستخدام المفرط لوسائل التواصل الاجتماعي</h3>
+      <span class="lang-tag lang-es">إسباني → عربي</span>
+    </div>
+    <div class="text-body es-text">
+      El uso excesivo de redes sociales y la salud mental de los adolescentes. Hoy en día, muchos adolescentes pasan varias horas al día en redes sociales como Instagram, TikTok o Facebook. El uso moderado puede tener ventajas: permite comunicarse con amigos y familiares, conocer personas de otros países, compartir experiencias, aprender cosas nuevas e incluso encontrar apoyo emocional en comunidades en línea. Sin embargo, el uso excesivo puede provocar muchos inconvenientes. Pasar demasiado tiempo conectado reduce el tiempo de estudio y de descanso. Además, muchos jóvenes sufren ansiedad, estrés o problemas de sueño. La comparación constante con las fotos y publicaciones de otras personas puede causar baja autoestima, inseguridad y sentimientos de soledad. Para evitar estos problemas, los psicólogos recomiendan limitar el uso de las redes sociales a un tiempo concreto cada día, practicar actividades al aire libre, hacer deporte, leer y mantener una comunicación abierta con la familia.
+    </div>
+    <div class="divider-label">الترجمة العربية</div>
+    <div class="text-body ar-text">
+      الاستخدام المفرط لوسائل التواصل الاجتماعي وصحة المراهقين النفسية. في الوقت الراهن، يقضي كثير من المراهقين ساعات عديدة يوميًا على منصات التواصل الاجتماعي كإنستغرام وتيك توك وفيسبوك. وقد يكون للاستخدام المعتدل مزاياه: إذ يُتيح التواصل مع الأصدقاء والأقارب، والتعرّف على أشخاص من بلدان أخرى، وتبادل التجارب، واكتساب معارف جديدة، بل وإيجاد دعم عاطفي في المجتمعات الإلكترونية. غير أن الاستخدام المفرط قد يُفضي إلى عواقب وخيمة؛ إذ يُقلّص وقت الدراسة والراحة، فضلًا عن أن كثيرًا من الشباب يُعانون من القلق والتوتر وصعوبات في النوم. كما أن المقارنة المستمرة مع صور ومنشورات الآخرين قد تُسبّب تدني الثقة بالنفس والشعور بالوحدة. ولتفادي هذه المشكلات، يوصي علماء النفس بتقييد استخدام وسائل التواصل الاجتماعي لوقت محدد يوميًا، وممارسة الأنشطة في الهواء الطلق، والحفاظ على حوار مفتوح مع الأسرة.
+    </div>
+  </div>
+
+  <!-- TEXT 4: Murder on Train -->
+  <div class="text-card">
+    <div class="text-card-header">
+      <h3>جريمة قتل على متن قطار</h3>
+      <span class="lang-tag lang-es">إسباني → عربي</span>
+    </div>
+    <div class="text-body es-text">
+      Donald Trump condenó el asesinato de una joven refugiada ucraniana a bordo de un tren en Carolina del Norte. El homicidio ocurrió el 22 de agosto, cuando un hombre apuñaló sin previo aviso a Iryna Zarutska, de 23 años. Zarutska había llegado a Estados Unidos hace tres años con su familia para huir de la guerra en Ucrania. Sus amigos y familiares la describieron como una joven talentosa, con un título en arte, que soñaba con convertirse en asistente veterinaria. El sospechoso, identificado por la policía como Decarlos Brown, de 34 años, fue arrestado en el lugar. La justicia lo acusa de asesinato en primer grado y también de un delito federal por causar la muerte en un sistema de transporte masivo, lo que podría implicar cadena perpetua o incluso la pena de muerte.
+    </div>
+    <div class="divider-label">الترجمة العربية</div>
+    <div class="text-body ar-text">
+      أدان دونالد ترامب جريمة مقتل لاجئة أوكرانية شابة على متن قطار في ولاية كارولاينا الشمالية. وقعت الجريمة في الثاني والعشرين من أغسطس، حين أقدم رجل على طعن إيرينا زاروتسكا البالغة من العمر 23 عامًا دون أي سابق إنذار. وكانت زاروتسكا قد وصلت إلى الولايات المتحدة قبل ثلاث سنوات مع عائلتها فرارًا من الحرب في أوكرانيا. ووصفها أصدقاؤها وذووها بأنها كانت شابة موهوبة تحمل شهادة في الفنون، وكانت تحلم بأن تصبح مساعدة بيطرية. وأُلقي القبض على المشتبه به المُعرَّف بديكارلوس براون البالغ من العمر 34 عامًا في مكان الحادثة، وتتهمه الجهات القضائية بالقتل العمد من الدرجة الأولى، فضلًا عن جريمة اتحادية بسبب تسبّبه في وقوع وفاة داخل منظومة نقل جماعي، مما قد يعرّضه للسجن المؤبد أو حتى عقوبة الإعدام.
+    </div>
+  </div>
+
+  <!-- TEXT 5: Environment -->
+  <div class="text-card">
+    <div class="text-card-header">
+      <h3>التحديات البيئية اليوم — نص الخميس ⭐</h3>
+      <span class="lang-tag lang-es">إسباني → عربي</span>
+    </div>
+    <div class="text-body es-text">
+      Los desafíos medioambientales de hoy. Hoy en día, el medio ambiente enfrenta muchos problemas. Uno de los más graves es la contaminación del aire y del agua, causada por fábricas, coches y plásticos. Esta contaminación afecta a nuestra salud y a la de los animales. El cambio climático también es una gran preocupación. Las temperaturas suben cada año, los veranos son más calurosos y se producen incendios y tormentas más fuertes. Los científicos explican que estas transformaciones están relacionadas con la actividad humana y el exceso de gases contaminantes. Para mejorar la situación, es fundamental practicar el reciclaje en casa y en la escuela. Separar el vidrio, el papel y el plástico ayuda a darles una nueva vida y a reducir la basura. También es importante reutilizar objetos en lugar de tirarlos. Por otro lado, el uso de energías renovables como la solar, la eólica o la hidráulica ofrece una alternativa limpia frente al petróleo y el carbón. Cada persona puede hacer pequeños gestos: usar menos plástico, ahorrar agua y electricidad, moverse en bicicleta o transporte público.
+    </div>
+    <div class="divider-label">الترجمة العربية</div>
+    <div class="text-body ar-text">
+      التحديات البيئية في عصرنا الحالي. يواجه البيئة في وقتنا الراهن مشكلات جسيمة عديدة، ولعلّ أشدّها خطورةً تلوّث الهواء والماء الناجم عن المصانع والسيارات والبلاستيك. ويُلقي هذا التلوّث بظلاله على صحتنا وصحة الحيوانات على حدٍّ سواء. كما يُشكّل تغيّر المناخ مصدر قلق بالغ الأثر؛ إذ ترتفع درجات الحرارة عامًا بعد عام، وتزداد الصيوف قسوةً، وتتصاعد حدة الحرائق والعواصف. ويُوضح العلماء أن هذه التحولات مرتبطة بالنشاط البشري وتزايد انبعاثات الغازات الملوّثة. ولتحسين الأوضاع، يغدو تطبيق إعادة التدوير في المنازل والمدارس أمرًا جوهريًا؛ فالفصل بين الزجاج والورق والبلاستيك يُسهم في إعادة توظيفها والحدّ من النفايات. كذلك تُمثّل الطاقات المتجددة كالطاقة الشمسية وطاقة الرياح والطاقة المائية بديلًا نظيفًا يُحلّ محلّ النفط والفحم. وبوسع كل فرد أن يُسهم بإيماءات صغيرة: تقليل استخدام البلاستيك، وتوفير المياه والكهرباء، والتنقل على الدراجة أو وسائل النقل العامة.
+    </div>
+  </div>
+
+  <!-- TEXT 6: Gaza Water -->
+  <div class="text-card">
+    <div class="text-card-header">
+      <h3>صاروخ إسرائيلي يقتل أطفالًا في غزة</h3>
+      <span class="lang-tag lang-es">إسباني → عربي</span>
+    </div>
+    <div class="text-body es-text">
+      Un misil israelí mata a ocho personas al alcanzar a unos niños de Gaza que recogían agua. Un ataque israelí ha matado este domingo a ocho palestinos, entre ellos seis niños, y ha dejado al menos doce heridos en el centro de Gaza cuando iban a recoger agua. El Ejército israelí indicó que el misil estaba dirigido a un militante de la Yihad Islámica en la zona, pero que un error técnico causó su caída cerca de un punto de distribución de agua en el campo de refugiados de Nuseirat. La escasez de agua en Gaza ha empeorado mucho en las últimas semanas, ya que la falta de combustible ha provocado el cierre de las instalaciones de desalinización y saneamiento. La cifra total de muertos en la Franja de Gaza por los ataques israelíes desde el 7 de octubre de 2023 llegó este sábado a 58.026.
+    </div>
+    <div class="divider-label">الترجمة العربية</div>
+    <div class="text-body ar-text">
+      صاروخ إسرائيلي يقتل ثمانية أشخاص إثر استهدافه أطفالًا من غزة كانوا يجمعون الماء. أودى هجوم إسرائيلي يوم الأحد بحياة ثمانية فلسطينيين، من بينهم ستة أطفال، وخلّف ما لا يقل عن اثني عشر جريحًا في وسط غزة، حين كانوا يتجهون لجلب المياه. وأفاد الجيش الإسرائيلي بأن الصاروخ كان يستهدف عنصرًا من الجهاد الإسلامي في المنطقة، غير أن خطأً تقنيًا أدى إلى سقوطه قرب نقطة توزيع مياه في مخيم النصيرات. وقد تفاقمت أزمة المياه في غزة بشكل حاد خلال الأسابيع الأخيرة، إذ أدى نقص الوقود إلى إغلاق محطات التحلية والصرف الصحي. وبلغ إجمالي أعداد الشهداء في قطاع غزة جراء الغارات الإسرائيلية منذ السابع من أكتوبر 2023 يوم السبت 58026 شهيدًا.
+    </div>
+  </div>
+
+  <!-- TEXT 7: Traffic Accident -->
+  <div class="text-card">
+    <div class="text-card-header">
+      <h3>حادث مرور في مدينة أوروبية</h3>
+      <span class="lang-tag lang-es">إسباني → عربي</span>
+    </div>
+    <div class="text-body es-text">
+      Un accidente de tráfico en una ciudad europea. Se produjo un accidente de tráfico el lunes por la mañana en el centro de una ciudad europea. Un coche y un autobús chocaron en una calle muy transitada cuando uno de los conductores no respetó el semáforo en rojo. Como resultado del accidente, tres personas resultaron heridas. Dos de ellas fueron trasladadas al hospital en ambulancia, mientras que la tercera recibió atención médica en el lugar. Ninguna de las heridas es grave, según informaron las autoridades locales. La policía llegó rápidamente al lugar del accidente y cerró la calle durante una hora para facilitar el trabajo de los equipos de emergencia. Las autoridades han iniciado una investigación para conocer las causas exactas del suceso.
+    </div>
+    <div class="divider-label">الترجمة العربية</div>
+    <div class="text-body ar-text">
+      حادث مروري في إحدى المدن الأوروبية. وقع حادث مروري صباح يوم الاثنين في وسط مدينة أوروبية، إذ اصطدمت سيارة بحافلة في شارع مزدحم حين تجاهل أحد السائقين إشارة المرور الحمراء. وأسفر الحادث عن إصابة ثلاثة أشخاص: اثنان منهم نُقلا إلى المستشفى على متن سيارة إسعاف، فيما تلقّى الثالث الرعاية الطبية في عين المكان. وأكدت السلطات المحلية أن لا إصابات بالغة الخطورة. وأسرعت الشرطة إلى موقع الحادث وأغلقت الشارع لمدة ساعة كاملة لتيسير عمل فرق الطوارئ. وقد أطلقت الجهات المعنية تحقيقًا للكشف عن الأسباب الحقيقية للحادثة.
+    </div>
+  </div>
+
+  <!-- TEXT 8: Extreme Heat -->
+  <div class="text-card">
+    <div class="text-card-header">
+      <h3>تأثير الحر الشديد على الحياة اليومية</h3>
+      <span class="lang-tag lang-es">إسباني → عربي</span>
+    </div>
+    <div class="text-body es-text">
+      El impacto del calor extremo en la vida diaria. En las últimas semanas, varias regiones han registrado temperaturas muy altas debido a una fuerte ola de calor. Estas temperaturas afectan a la vida diaria de muchas personas, especialmente de los niños y las personas mayores. Las autoridades recomiendan beber mucha agua, evitar salir durante las horas más calurosas del día y permanecer en lugares frescos. También aconsejan prestar atención a los vecinos que viven solos y pueden necesitar ayuda. El calor extremo puede causar problemas de salud como cansancio, mareos y deshidratación. Por eso, los expertos insisten en la importancia de seguir las recomendaciones para reducir los riesgos durante los días de calor intenso.
+    </div>
+    <div class="divider-label">الترجمة العربية</div>
+    <div class="text-body ar-text">
+      تأثير الحر الشديد على الحياة اليومية. سجّلت مناطق عديدة خلال الأسابيع الأخيرة موجات حر متصاعدة ودرجات حرارة مرتفعة بشكل لافت. وتُلقي هذه الحرارة بتداعياتها على الحياة اليومية لشريحة واسعة من السكان، ولا سيما الأطفال وكبار السن. وتُوصي السلطات بالإكثار من شرب الماء، وتجنّب الخروج في أشد ساعات النهار قيظًا، والبقاء في أماكن باردة. كما تحثّ على الاطمئنان على الجيران الذين يعيشون وحدهم وقد يحتاجون إلى مساعدة. وقد يُفضي الحر الشديد إلى مشكلات صحية كالإجهاد والدوار والجفاف. لذلك، يُشدّد الخبراء على أهمية الالتزام بالتوصيات للحدّ من المخاطر خلال أيام الحر اللاهب.
+    </div>
+  </div>
+
+  <!-- TEXT 9: Gold Sack Story -->
+  <div class="text-card">
+    <div class="text-card-header">
+      <h3>كيس الذهب ودرس الطمع — قصة</h3>
+      <span class="lang-tag lang-es">إسباني → عربي</span>
+    </div>
+    <div class="text-body es-text">
+      El saco de oro y la lección de la avaricia. Había una vez un hombre que siempre quería más dinero. Un día encontró un saco lleno de monedas de oro en el camino. Lo llevó a su casa muy contento y empezó a contar las monedas. Al principio se sentía feliz, pero pronto la avaricia creció en su corazón. Quiso esconder el saco sin compartirlo con nadie. Sin embargo, mientras lo movía, el saco se rompió y todas las monedas cayeron en un agujero en la tierra. El hombre intentó alcanzarlas, pero no pudo recuperarlas. Al día siguiente, su vecino lo vio triste y le dijo: "¡La avaricia rompe el saco!". El hombre comprendió la lección y decidió cambiar. Empezó a ayudar a su familia y a sus vecinos. La avaricia puede traer desgracias, pero la generosidad siempre trae felicidad.
+    </div>
+    <div class="divider-label">الترجمة العربية</div>
+    <div class="text-body ar-text">
+      كيس الذهب ودرس الطمع. كان يا ما كان رجلٌ لا يكتفي أبدًا بما لديه، ويظلّ يطمع في المزيد. وذات يوم، عثر في طريقه على كيس مليء بالعملات الذهبية، فحمله إلى منزله مبتهجًا وانكبّ على عدّ قطعه الذهبية. وفي البداية غمره الفرح، بيد أن الطمع سرعان ما تمكّن من قلبه، فأراد إخفاء الكيس دون أن يُشارك أحدًا ما فيه. غير أنه بينما كان يُحرّكه، انشقّ الكيس وتساقطت كل العملات في حفرة في التراب. وحاول الرجل أن ينتشلها لكنه عجز عن ذلك. وفي اليوم التالي، رآه جاره حزينًا فقال له: "الطمع يقلّ ما جمع!". وهنا أدرك الرجل الدرس وعزم على تغيير نفسه، فأخذ يُعين أسرته وجيرانه. فالطمع يجلب الويلات، أما الكرم فلا يُثمر إلا السعادة.
+    </div>
+  </div>
+
+  <!-- TEXT 10: Mysterious Robbery -->
+  <div class="text-card">
+    <div class="text-card-header">
+      <h3>سرقة غامضة من متجر</h3>
+      <span class="lang-tag lang-es">إسباني → عربي</span>
+    </div>
+    <div class="text-body es-text">
+      Un robo misterioso en una tienda del centro. Un robo ocurrió el martes por la tarde en una tienda del centro de una gran ciudad. Según informaron los dueños del local, una persona entró en la tienda y se llevó varios objetos de valor en pocos minutos. El robo fue descubierto cuando los trabajadores notaron la falta de algunos productos. Inmediatamente, llamaron a la policía, que llegó al lugar poco después. Los agentes revisaron las cámaras de seguridad y hablaron con varios testigos. Por el momento, el sospechoso no ha sido identificado. La policía continúa la investigación y pide la colaboración de cualquier persona con información sobre el suceso.
+    </div>
+    <div class="divider-label">الترجمة العربية</div>
+    <div class="text-body ar-text">
+      سرقة غامضة من متجر وسط المدينة. وقعت عملية سطو على أحد متاجر وسط مدينة كبيرة مساء يوم الثلاثاء. وبحسب ما أفاد به أصحاب المحل، تسلّل شخص إلى داخل المتجر واستولى على عدة بضائع ثمينة في غضون دقائق معدودة. واكتُشف الأمر حين لاحظ الموظفون غياب بعض المنتجات، فبادروا إلى الاتصال بالشرطة التي حضرت إلى الموقع بعد وقت قصير. وقام العناصر الأمنية بمراجعة كاميرات المراقبة والاستماع إلى شهادات عدد من الشهود. وحتى اللحظة لم يُكشف عن هوية المشتبه به، والشرطة ماضية في التحقيق مستنجدةً بأي شخص يمتلك معلومات تتعلق بهذه الجريمة.
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== VOCAB TAB ==================== -->
+<div id="tab-vocab" class="tab-content">
+  <div class="section-title">
+    <div class="icon">📚</div>
+    <div>
+      <h2>المفردات الأساسية</h2>
+      <p>من نص القهوة والدراسة — إسباني ← → عربي</p>
+    </div>
+  </div>
+
+  <div class="vocab-grid" id="vocabGrid"></div>
+</div>
+
+<!-- ==================== FLASHCARDS TAB ==================== -->
+<div id="tab-flashcards" class="tab-content">
+  <div class="section-title">
+    <div class="icon">🃏</div>
+    <div>
+      <h2>بطاقات المراجعة</h2>
+      <p>اضغط على البطاقة لتقليبها</p>
+    </div>
+  </div>
+
+  <div class="fc-mode-toggle">
+    <button class="fc-mode-btn active" id="modeES" onclick="setMode('es')">🇪🇸 إسباني → عربي</button>
+    <button class="fc-mode-btn" id="modeAR" onclick="setMode('ar')">🇸🇦 عربي → إسباني</button>
+  </div>
+
+  <div class="flashcard-controls">
+    <span class="fc-counter" id="fcCounter">البطاقة 1 من 40</span>
+    <button class="fc-btn primary" onclick="shuffleCards()">🔀 خلّط</button>
+  </div>
+
+  <div class="flashcard-wrap">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="fc-face fc-front">
+        <div class="fc-label" id="fcFrontLabel">إسباني</div>
+        <div class="fc-word" id="fcFrontWord">—</div>
+        <div class="fc-hint">اضغط للترجمة</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="fc-label" id="fcBackLabel">عربي</div>
+        <div class="fc-word" id="fcBackWord">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-nav">
+    <button onclick="prevCard()" id="fcPrev">◀ السابق</button>
+    <button onclick="nextCard()" id="fcNext">التالي ▶</button>
+  </div>
+</div>
+
+<!-- ==================== QUIZ TAB ==================== -->
+<div id="tab-quiz" class="tab-content">
+  <div class="section-title">
+    <div class="icon">✅</div>
+    <div>
+      <h2>اختبار الترجمة</h2>
+      <p>اختر الترجمة الصحيحة للكلمة</p>
+    </div>
+  </div>
+
+  <div class="score-bar">
+    <span>النتيجة الحالية</span>
+    <span class="score-val" id="scoreDisplay">0 / 0</span>
+    <button class="fc-btn" onclick="resetQuiz()">إعادة</button>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-question">ما الترجمة العربية لـ:</div>
+    <div class="quiz-word" id="quizWord">—</div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+  </div>
+
+  <button class="fc-btn primary" onclick="nextQuestion()" id="nextQBtn" style="width:100%;margin-top:8px;display:none;">السؤال التالي ▶</button>
+</div>
+
+<!-- ==================== PROVERBS TAB ==================== -->
+<div id="tab-proverbs" class="tab-content">
+  <div class="section-title">
+    <div class="icon">💬</div>
+    <div>
+      <h2>الأمثال والتعابير</h2>
+      <p>مع مقابلها العربي</p>
+    </div>
+  </div>
+
+  <div id="proverbsList"></div>
+</div>
+
+<!-- ==================== SIGLAS TAB ==================== -->
+<div id="tab-siglas" class="tab-content">
+  <div class="section-title">
+    <div class="icon">🔤</div>
+    <div>
+      <h2>المختصرات الدولية</h2>
+      <p>الاسم الكامل بالإسبانية والعربية</p>
+    </div>
+  </div>
+
+  <div id="siglasList"></div>
+</div>
+
+<!-- ==================== EXERCISES TAB ==================== -->
+<div id="tab-exercises" class="tab-content">
+  <div class="section-title">
+    <div class="icon">✍️</div>
+    <div>
+      <h2>تدريب على الترجمة</h2>
+      <p>ترجم الجملة بنفسك ثم اضغط لتشوف الإجابة</p>
+    </div>
+  </div>
+
+  <div id="exercisesList"></div>
+</div>
+
+</main>
+
+<footer>
+  مادة الترجمة — إسباني ↔ عربي &nbsp;|&nbsp; الامتحان بكره ✊
+</footer>
+
+<script>
+// ===================== DATA =====================
+const vocab = [
+  ["Mostrar / Demostrar","يُظهر / يُبيّن / يُثبت"],
+  ["Revelar","يكشف / يُفصح"],
+  ["Reducir / Disminuir","يُقلِّل / يُخفِّض"],
+  ["Padecer","يُصاب بـ / يعاني من"],
+  ["Cardíaco, -a","قلبيّ"],
+  ["El corazón","القلب"],
+  ["La revista","المجلّة"],
+  ["El periódico","الجريدة / الصحيفة"],
+  ["El artículo","المقال"],
+  ["Publicar","ينشر"],
+  ["El estudio","الدراسة"],
+  ["La investigación","البحث"],
+  ["El investigador","الباحث / الباحثة"],
+  ["El efecto","التأثير"],
+  ["Afectar","يؤثّر"],
+  ["Al día / Diariamente","في اليوم / يوميًا"],
+  ["Contener","يحتوي على"],
+  ["Estimular","يُحفّز / يُنشّط"],
+  ["Sanguíneo, -a","دمويّ"],
+  ["La sangre","الدم"],
+  ["Mejorar","يُحسّن"],
+  ["Empeorar","يسوء / يتدهور"],
+  ["Contribuir","يُسهم / يُساهم"],
+  ["Aumentar","يزيد / يرفع"],
+  ["El nivel","المستوى"],
+  ["El estrés","التوتّر"],
+  ["El cansancio","التعب"],
+  ["La fatiga","الإرهاق"],
+  ["Señalar / Indicar","يشير إلى / يُبيّن"],
+  ["Proteger","يحمي"],
+  ["La protección","الحماية"],
+  ["Una enfermedad crónica","مرض مزمن"],
+  ["La diabetes","مرض السكّري"],
+  ["Advertir","يُحذّر"],
+  ["Consumir","يستهلك / يتناول"],
+  ["El consumo","الاستهلاك / التناول"],
+  ["Excesivo","مفرِط"],
+  ["Causar / Provocar","يسبّب"],
+  ["La ansiedad","القلق"],
+  ["El nerviosismo","العصبيّة"],
+  ["El problema","المشكلة"],
+  ["El sueño","النوم / الحلم"],
+  ["La presión arterial","ضغط الدم"],
+  ["La hipertensión arterial","ارتفاع ضغط الدم"],
+  ["Superar / Exceder","يتجاوز / يفوق"],
+  ["Por eso / Por lo tanto","لذلك / وبالتالي"],
+  ["El experto","الخبير"],
+  ["Recomendar / Aconsejar","يُوصي / ينصح"],
+  ["El consejo","النصيحة"],
+  ["Evitar","يتجنّب / يتفادى"],
+  ["Destacar / Resaltar","يُبرز / يُسلّط الضوء على"],
+  ["Mantener / Conservar","يحافظ على / يحتفظ بـ"],
+  ["Los beneficios","الفوائد"],
+  ["Los daños / Los perjuicios","الأضرار"],
+  ["Dañar / Perjudicar","يُضرّ / يُؤذي"],
+  ["Beneficioso","مفيد"],
+  ["Dañino / Perjudicial","ضارّ"],
+  ["Subrayar / Afirmar","يُؤكّد على / يشدّد على"],
+  ["Con moderación","باعتدال"],
+  ["La práctica","الممارسة"],
+  ["De forma regular","بانتظام"],
+  ["La taza","الكوب / الفنجان"],
+  ["La cafeína","الكافيين"],
+  ["La energía","الطاقة"],
+  ["La concentración","التركيز"],
+  ["La atención","الانتباه"],
+  ["La salud","الصحّة"],
+  ["Moderado","معتدل"],
+  ["El hábito","العادة"],
+  ["El riesgo","الخطر"],
+];
+
+const proverbs = [
+  ["De tal palo, tal astilla.","هذا الشبل من ذاك الأسد"],
+  ["El tiempo es oro.","الوقت من ذهب"],
+  ["La gota que colma el vaso.","القشة التي قصمت ظهر البعير"],
+  ["Ojo por ojo, diente por diente.","العين بالعين والسن بالسن"],
+  ["Todos los caminos llevan a Roma.","كل الطرق تؤدي إلى روما"],
+  ["Ahogarse en un vaso de agua.","يغرق في شبر ماء"],
+  ["Matar dos pájaros de un tiro.","يضرب عصفورين بحجر واحد"],
+  ["Quien calla, otorga.","السكوت علامة الرضا"],
+  ["A buen entendedor, pocas palabras bastan.","اللبيب بالإشارة يفهم"],
+  ["La avaricia rompe el saco.","الطمع يقل ما جمع"],
+];
+
+const siglas = [
+  ["ONU","Organización de las Naciones Unidas","منظمة الأمم المتحدة"],
+  ["UNESCO","Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura","منظمة الأمم المتحدة للتربية والعلم والثقافة"],
+  ["UNICEF","Fondo de las Naciones Unidas para la Infancia","صندوق الأمم المتحدة للطفولة"],
+  ["FMI","Fondo Monetario Internacional","صندوق النقد الدولي"],
+  ["OMS","Organización Mundial de la Salud","منظمة الصحة العالمية"],
+  ["OMT","Organización Mundial del Turismo","منظمة السياحة العالمية"],
+];
+
+const exercises = [
+  {
+    title: "التحديات البيئية — جملة أولى",
+    original: "Hoy en día, el medio ambiente enfrenta muchos problemas. Uno de los más graves es la contaminación del aire y del agua, causada por fábricas, coches y plásticos.",
+    translation: "يواجه البيئة في وقتنا الراهن مشكلات عديدة، ولعلّ أشدّها خطورةً تلوّث الهواء والماء الناجم عن المصانع والسيارات والبلاستيك."
+  },
+  {
+    title: "مستشفى الرنتيسي — الجملة الرئيسية",
+    original: '"Las plantas superiores del hospital fueron atacadas en tres ocasiones, con pocos minutos de diferencia entre cada ataque", aseguró Sanidad en un comunicado.',
+    translation: '"تعرّضت الطوابق العليا للمستشفى للهجوم ثلاث مرات، بفارق دقائق قليلة بين كل هجوم"، أكدت وزارة الصحة في بيانها.'
+  },
+  {
+    title: "وسائل التواصل — التأثير السلبي",
+    original: "La comparación constante con las fotos y publicaciones de otras personas puede causar baja autoestima, inseguridad y sentimientos de soledad.",
+    translation: "إن المقارنة المستمرة مع صور ومنشورات الآخرين قد تُسبّب تدنّي الثقة بالنفس والشعور بعدم الأمان والوحدة."
+  },
+  {
+    title: "جريمة القطار — المشتبه به",
+    original: "El sospechoso, identificado por la policía como Decarlos Brown, de 34 años, fue arrestado en el lugar. La justicia lo acusa de asesinato en primer grado.",
+    translation: "أُلقي القبض على المشتبه به المُعرَّف بديكارلوس براون البالغ 34 عامًا في موقع الحادثة، وتتهمه العدالة بالقتل العمد من الدرجة الأولى."
+  },
+  {
+    title: "الطاقات المتجددة",
+    original: "el uso de energías renovables como la solar, la eólica o la hidráulica ofrece una alternativa limpia frente al petróleo y el carbón.",
+    translation: "إن استخدام الطاقات المتجددة كالطاقة الشمسية وطاقة الرياح والطاقة المائية يُوفّر بديلًا نظيفًا في مواجهة النفط والفحم."
+  },
+  {
+    title: "حادث المرور — نتائج التحقيق",
+    original: "La policía llegó rápidamente al lugar del accidente y cerró la calle durante una hora para facilitar el trabajo de los equipos de emergencia.",
+    translation: "وصلت الشرطة بسرعة إلى موقع الحادث وأغلقت الشارع لمدة ساعة لتيسير عمل فرق الطوارئ."
+  },
+];
+
+// ===================== RENDER VOCAB =====================
+function renderVocab() {
+  const grid = document.getElementById('vocabGrid');
+  grid.innerHTML = vocab.map(([es, ar]) => `
+    <div class="vocab-item">
+      <span class="vocab-es">${es}</span>
+      <span class="vocab-arrow">→</span>
+      <span class="vocab-ar">${ar}</span>
+    </div>
+  `).join('');
+}
+
+// ===================== RENDER PROVERBS =====================
+function renderProverbs() {
+  const list = document.getElementById('proverbsList');
+  list.innerHTML = proverbs.map(([es, ar], i) => `
+    <div class="proverb-card">
+      <div class="prov-num">${i+1}</div>
+      <div class="prov-content">
+        <div class="prov-es">${es}</div>
+        <div class="prov-ar">${ar}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===================== RENDER SIGLAS =====================
+function renderSiglas() {
+  const list = document.getElementById('siglasList');
+  list.innerHTML = siglas.map(([abbr, es, ar]) => `
+    <div class="sigla-card">
+      <div class="sigla-abbr">${abbr}</div>
+      <div class="sigla-content">
+        <div class="sigla-es">${es}</div>
+        <div class="sigla-ar">${ar}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===================== RENDER EXERCISES =====================
+function renderExercises() {
+  const list = document.getElementById('exercisesList');
+  list.innerHTML = exercises.map((ex, i) => `
+    <div class="trans-card">
+      <div class="trans-header">
+        <span class="trans-title">📝 ${ex.title}</span>
+        <span class="lang-tag lang-es">ES → AR</span>
+      </div>
+      <div class="trans-body">
+        <div class="trans-original">${ex.original}</div>
+        <button class="show-trans-btn" onclick="toggleTrans(${i})">👁️ اضغط لعرض الترجمة</button>
+        <div class="trans-answer" id="trans-${i}">${ex.translation}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleTrans(i) {
+  const el = document.getElementById('trans-' + i);
+  el.classList.toggle('show');
+}
+
+// ===================== FLASHCARDS =====================
+let fcIndex = 0;
+let fcMode = 'es'; // 'es' = show spanish, flip to arabic
+let fcCards = [...vocab];
+
+function shuffleCards() {
+  fcCards = [...vocab].sort(() => Math.random() - 0.5);
+  fcIndex = 0;
+  document.getElementById('flashcard').classList.remove('flipped');
+  updateCard();
+}
+
+function setMode(mode) {
+  fcMode = mode;
+  document.getElementById('modeES').classList.toggle('active', mode === 'es');
+  document.getElementById('modeAR').classList.toggle('active', mode === 'ar');
+  document.getElementById('flashcard').classList.remove('flipped');
+  updateCard();
+}
+
+function updateCard() {
+  const card = fcCards[fcIndex];
+  const front = fcMode === 'es' ? card[0] : card[1];
+  const back = fcMode === 'es' ? card[1] : card[0];
+  const frontLang = fcMode === 'es' ? 'إسباني' : 'عربي';
+  const backLang = fcMode === 'es' ? 'عربي' : 'إسباني';
+  document.getElementById('fcFrontWord').textContent = front;
+  document.getElementById('fcBackWord').textContent = back;
+  document.getElementById('fcFrontLabel').textContent = frontLang;
+  document.getElementById('fcBackLabel').textContent = backLang;
+  document.getElementById('fcCounter').textContent = `البطاقة ${fcIndex+1} من ${fcCards.length}`;
+  document.getElementById('fcPrev').disabled = fcIndex === 0;
+  document.getElementById('fcNext').disabled = fcIndex === fcCards.length - 1;
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function nextCard() {
+  if (fcIndex < fcCards.length - 1) {
+    fcIndex++;
+    document.getElementById('flashcard').classList.remove('flipped');
+    updateCard();
+  }
+}
+
+function prevCard() {
+  if (fcIndex > 0) {
+    fcIndex--;
+    document.getElementById('flashcard').classList.remove('flipped');
+    updateCard();
+  }
+}
+
+// ===================== QUIZ =====================
+let quizScore = 0;
+let quizTotal = 0;
+let quizCurrent = null;
+let quizAnswered = false;
+
+function getRandomOptions(correct, pool, n=4) {
+  const others = pool.filter(v => v[1] !== correct).sort(() => Math.random() - 0.5).slice(0, n-1);
+  const all = [...others.map(v => v[1]), correct].sort(() => Math.random() - 0.5);
+  return all;
+}
+
+function loadQuestion() {
+  const card = vocab[Math.floor(Math.random() * vocab.length)];
+  quizCurrent = card;
+  quizAnswered = false;
+  document.getElementById('quizWord').textContent = card[0];
+  const opts = getRandomOptions(card[1], vocab);
+  const optContainer = document.getElementById('quizOptions');
+  optContainer.innerHTML = opts.map(opt => `
+    <button class="quiz-opt" onclick="checkAnswer(this, '${opt.replace(/'/g,"\\'")}')">
+      ${opt}
+    </button>
+  `).join('');
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('nextQBtn').style.display = 'none';
+}
+
+function checkAnswer(btn, chosen) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  quizTotal++;
+  const correct = quizCurrent[1];
+  const allBtns = document.querySelectorAll('.quiz-opt');
+  allBtns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('quizFeedback');
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    fb.textContent = '✅ صح! ممتاز!';
+    fb.className = 'quiz-feedback show ok';
+    quizScore++;
+  } else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b => { if (b.textContent.trim() === correct) b.classList.add('correct'); });
+    fb.textContent = `❌ غلط! الصح: ${correct}`;
+    fb.className = 'quiz-feedback show no';
+  }
+  document.getElementById('scoreDisplay').textContent = `${quizScore} / ${quizTotal}`;
+  document.getElementById('nextQBtn').style.display = 'block';
+}
+
+function nextQuestion() {
+  loadQuestion();
+}
+
+function resetQuiz() {
+  quizScore = 0;
+  quizTotal = 0;
+  document.getElementById('scoreDisplay').textContent = '0 / 0';
+  loadQuestion();
+}
+
+// ===================== TABS =====================
+function switchTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ===================== INIT =====================
+renderVocab();
+renderProverbs();
+renderSiglas();
+renderExercises();
+updateCard();
+loadQuestion();
+</script>
+</body>
+</html>
